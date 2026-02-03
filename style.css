@@ -1,0 +1,83 @@
+/* * - обращение ко всем тэгам, убираем все отступы и границы */
+*{                                
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+/*изменение подсчета ширины блока*/
+*,*::before,*::after{               
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;   /* изменяет алгорит рассчета, меняет стандартный рассчет на более удобный, влючая в себя значение полей границ, но не внешних отступов */
+}
+/* убираем линии обводки у браузеров */
+:focus,:active{outline: none;}    
+a:focus,a:active{outline: none;}
+/* добавление блочного значения  */
+nav,footer,header,aside{display: block;}    
+/* уравнивают поведение шрифтов и элементов для разных браузеров, запрещают увеличение шрифтом самовольно */
+html, body{                         
+    height: 100%;
+    width: 100%;
+    font-size: 100%;
+    line-height: 1;
+    font-size: 14px;
+    -ms-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+/* наследование семейства шрифтов  */
+input,button,textarea{font-family: inherit;} 
+/*  убирает особенности браузеров */
+input::-ms-clear{display: none;}         /* убирает крестик exploer  */
+button{cursor: pointer;}                 /* убирают лишние отступы firefox */
+button::-moz-focus-inner{padding: 0;border: 0;}
+a, a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style: none;}
+img{vertical-align: top;}
+/* обнуление заголовков */
+h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: 400;}
+/*--------------------------------------------------------------------------*/
+
+body{
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    padding: 150px 30px 30px 30px;
+}
+
+.list{
+    margin: 0 0 50px 0;
+}
+
+.list li{
+    font-size: 24px;
+    margin: 0 0 15px 0;
+    background: url('../img/Свин\ выускник.png') -20px top  no-repeat;
+    background-size: 100px 100px;
+    padding: 0px 0px 0px 30px;
+}
+
+.block{
+    height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #000;
+    /* background-color: rgba(129, 45, 211, 1); */
+    /* background: url('../img/1.jpg'); вставка изображения-фона */
+        /* Позволяет подключать линейный и радиальный градиент с учетом браузеров
+    background-image: 
+    background: rgb(236,232,157); Old browsers
+    background: -moz-linear-gradient(top, rgba(236,232,157,1) 0%, rgba(94,83,115,1) 50%, rgba(24,181,164,1) 100%); FF3.6-15
+    background: -webkit-linear-gradient(top, rgba(236,232,157,1) 0%,rgba(94,83,115,1) 50%,rgba(24,181,164,1) 100%); Chrome10-25,Safari5.1-6 *
+    background: linear-gradient(to bottom, rgba(236,232,157,1) 0%,rgba(94,83,115,1) 50%,rgba(24,181,164,1) 100%); W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    background-repeat: no-repeat;   /* запрет повторения картинки, repeat-x,y повторение по горизонтали/вертикали, space - отступы между картинками, round - заполняет но расстягивает или сужает изображение */
+    background-position: top left /* 25px 30px 0 50% */; /* можно указывать в px в % словами, изменения слева сверху */
+    background: url('../img/1.jpg') 0 0 no-repeat;
+    /*background-attachment: local;  прокручивается ли фоновое изображение вместе с окном браузера, fixed - нет, local - если есть внутри скрол и по заполненности */
+    /* background-size:auto 100%; ширина высота, contain - масштабирует по размерам меньшей стороны, cover - по большей стороне, */
+    /* background: url('../img/2.jpg') 50% 50% no-repeat, url('../img/1.jpg') 50% 100% no-repeat, url('../img/Свин\ выускник.png') 100% 50% no-repeat; /* вставка множества картинок */
+    /* background: url('../img/1.jpg'), url('../img/2.jpg');
+    background-repeat: no-repeat;
+    background-position: left, 50%;
+    background-size: auto auto, cover; полное описание для 2 изображений*/
+}
+
